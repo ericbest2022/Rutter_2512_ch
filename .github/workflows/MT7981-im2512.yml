@@ -218,7 +218,7 @@ jobs:
 
         cat > release.txt << EOF
         ### 🐬 固件信息
-        - ✳️ 平台型号: MT7981
+        - ✳️ 平台型号: MT7981_rebase
         - 🪐 固件源码: ${{ env.REPO_URL }}
         - ✅ 源码分支: ${{ env.REPO_BRANCH }}
         - 📅 创建时间: $(date +"%Y-%m-%d %H:%M:%S")
