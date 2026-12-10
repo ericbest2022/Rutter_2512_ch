@@ -15,42 +15,16 @@ name: ImmortalWrt Builder
 on:
   repository_dispatch:
   workflow_dispatch:
-    inputs:
-      ssh:
-        description: 'Enable make menuconfig'
-        required: true
-        default: false
-        type: boolean
-      repo_url:
-        description: 'Source repository URL'
-        required: true
-        default: 'https://github.com/chasey-dev/immortalwrt-mt798x-rebase'
-        type: string
-      repo_branch:
-        description: 'Source repository branch'
-        required: true
-        default: '25.12'
-        type: string
-      publish_release:
-        description: 'Publish to Releases'
-        required: true
-        default: true
-        type: boolean
-      prerelease:
-        description: 'Mark release as prerelease'
-        required: true
-        default: false
-        type: boolean
-
-permissions:
-  contents: write
-  actions: write
-
+    #自动编译：UTC 00:00 = 中国 08:00，分,时,日,月,周
+#  schedule:
+#    - cron: 8 21 7 * *
+        # 分,时,日,月,周。每周 四 20时执行一次 (UTC时间)
+  
 env:
-  REPO_URL: ${{ github.event.inputs.repo_url || 'https://github.com/chasey-dev/immortalwrt-mt798x-rebase' }}
-  REPO_BRANCH: ${{ github.event.inputs.repo_branch || '25.12' }}
+  REPO_URL: https://github.com/chasey-dev/immortalwrt-mt798x-rebase.git
+  REPO_BRANCH: openwrt-25.12
   FEEDS_CONF: feeds.conf.default
-  CONFIG_FILE: MT7981_im.config
+  CONFIG_FILE: MT7981-im.config
   DIY_P1_SH: diy-part1.sh
   DIY_P2_SH: diy-part2.sh
   UPLOAD_BIN_DIR: false
